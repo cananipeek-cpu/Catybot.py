@@ -1,26 +1,22 @@
-# Install Playwright dependencies first
+FROM python:3.11-slim
+
+WORKDIR /app
+
+# Install system dependencies for Playwright & Greenlet
 RUN apt-get update && apt-get install -y \
-    libnss3 \
-    libatk-bridge2.0-0 \
-    libgtk-3-0 \
-    libgbm-dev \
-    libasound2 \
-    libpangocairo-1.0-0 \
-    libxcomposite1 \
-    libxdamage1 \
-    libxrandr2 \
-    libxss1 \
-    libxtst6 \
-    fonts-liberation \
-    libappindicator3-1 \
-    xdg-utils \
-    wget \
-    curl \
+    gcc g++ libffi-dev python3-dev \
+    libnss3 libatk-bridge2.0-0 libgtk-3-0 libgbm-dev \
     && rm -rf /var/lib/apt/lists/*
 
-# Now install Python libs
+# Install Python dependencies
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-# Finally install Playwright browsers
+# Install Playwright Browsers
 RUN playwright install chromium
+
+# Copy code
+COPY . .
+
+# Run the bot
+CMD ["python3", "catybot.py"]
