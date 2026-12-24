@@ -1065,7 +1065,7 @@ async def cmd_scan(message: types.Message):
     # Simple parsing of command args
     args = message.text
     async def main():
-    await dp.start_polling(bot)
+        await dp.start_polling(bot)
 
 if __name__ == "__main__":
     import asyncio
